@@ -1,0 +1,3 @@
+#!/bin/sh
+msg=$(head -n1 "$1")
+echo "$msg" | grep -Eq '^(feat|fix|test|refactor|docs|style|perf|chore|build)\([a-z-]+\): .{1,60}$' || { echo 'Нужен Conventional Commit с русским описанием'; exit 1; }
